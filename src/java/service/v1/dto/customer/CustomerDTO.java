@@ -4,24 +4,19 @@
  */
 package service.v1.dto.customer;
 
-import jakarta.xml.bind.annotation.XmlRootElement;
-
 /**
  *
  * @author guillermo
  */
-@XmlRootElement
-public class CustomerDTO {
-  
+public class CustomerDTO{
+     
     private int id;
     private String user;
-    private CustomerLinksDTO links;
     
     public CustomerDTO(){}
-    public CustomerDTO(int id, String user, CustomerLinksDTO links){
+    public CustomerDTO(int id, String user){
         this.id = id;
         this.user = user;
-        this.links = links;
     }
 
     public int getId() {
@@ -32,9 +27,6 @@ public class CustomerDTO {
         return user;
     }
 
-    public CustomerLinksDTO getLinks() {
-        return links;
-    }
 
     public void setId(int id) {
         this.id = id;
@@ -43,10 +35,7 @@ public class CustomerDTO {
     public void setUser(String user) {
         this.user = user;
     }
-
-    public void setLinks(CustomerLinksDTO links) {
-        this.links = links;
-    }
+    
     
     
 }

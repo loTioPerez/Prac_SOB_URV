@@ -19,7 +19,9 @@ import java.util.List;
 import model.entities.customer.Customer;
 import service.entitiesServices.CustomerService;
 import service.v1.dto.EntityDTOMapper;
+import service.v1.dto.EntityDTOMapperWithLinks;
 import service.v1.dto.customer.CustomerDTO;
+import service.v1.dto.customer.CustomerDTOWithLinks;
 
 /**
  *
@@ -35,7 +37,7 @@ public class CustomerRestV1 {
     @GET
     @Produces({MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON})
     public Response find() {
-        EntityDTOMapper mapper = new EntityDTOMapper();    
+        EntityDTOMapper mapper = new EntityDTOMapper();
         CustomerService cs = new CustomerService(em);
         
         List<CustomerDTO> custs = cs.findAll().stream().map(c -> mapper.map(c)).toList();
@@ -46,7 +48,8 @@ public class CustomerRestV1 {
     @Path("{id}")
     @Produces({MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON})
     public Response find(@PathParam("id") int id) {
-        EntityDTOMapper mapper = new EntityDTOMapper();
+
+        EntityDTOMapperWithLinks mapper = new EntityDTOMapperWithLinks();   
         
         CustomerService cs = new CustomerService(em);
         Customer cust = cs.findById(id);

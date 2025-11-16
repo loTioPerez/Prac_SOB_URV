@@ -12,6 +12,7 @@ import model.entities.model.License;
 import model.entities.model.Model;
 import model.entities.model.Provider;
 import service.v1.dto.customer.CustomerDTO;
+import service.v1.dto.customer.CustomerDTOWithLinks;
 import service.v1.dto.customer.CustomerLinksDTO;
 import service.v1.dto.model.CapabilityDTO;
 import service.v1.dto.model.LicenseDTO;
@@ -49,8 +50,9 @@ public class EntityDTOMapper {
     }
     
     public CustomerDTO map(Customer c){
-        return new CustomerDTO(c.getId(), c.getUser(), this.map(c.getLinks()));
+        return new CustomerDTO(c.getId(), c.getUser());
     }
+
     
     public CustomerLinksDTO map(CustomerLinks c){
         return new CustomerLinksDTO(c.getModel());
