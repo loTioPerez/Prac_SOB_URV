@@ -4,16 +4,12 @@
  */
 package model.entities.model;
 
-import jakarta.json.bind.annotation.JsonbTransient;
 import jakarta.persistence.*;
-import jakarta.xml.bind.annotation.XmlElement;
-import jakarta.xml.bind.annotation.XmlRootElement;
 import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
 import java.io.Serializable;
 import java.util.Collection;
 import java.util.Date;
 //import java.util.Date;
-import java.util.LinkedList;
 import service.v1.formatAdapter.DateAdapter;
 
 /**
@@ -22,7 +18,6 @@ import service.v1.formatAdapter.DateAdapter;
  */
 
 @Entity
-@XmlRootElement
 public class Model implements Serializable{
     private static final long serialVersionUID = 1L;
     @Id 
@@ -59,6 +54,7 @@ public class Model implements Serializable{
     private Provider provider;    
     
     @ManyToOne
+    @JoinColumn(name="LICENSE_ID")
     private License license;  
     
     @ManyToMany
@@ -68,10 +64,8 @@ public class Model implements Serializable{
         inverseJoinColumns = @JoinColumn(name = "CAP_ID"))
     private Collection<Capability> capabilities;
     
-   
-    public Model(){
-        capabilities = new LinkedList<Capability>();
-    }
+    public Model(){}
+
     
     public static boolean checkValues(Model m){
         float qi = m.getQualityIndex();
@@ -83,6 +77,7 @@ public class Model implements Serializable{
                (nLang<300) && (m.getContextLenght()>0)));
         
     }
+    
     
 
     public static long getSerialVersionUID() {
@@ -163,12 +158,10 @@ public class Model implements Serializable{
         this.qualityIndex = qualityIndex;
     }
 
-    @XmlJavaTypeAdapter(value = DateAdapter.class, type = Date.class)
     public void setTrainingDate(Date trainingDate) {
         this.trainingDate = trainingDate;
     }
     
-    @XmlJavaTypeAdapter(value = DateAdapter.class, type = Date.class)
     public void setLastUpdateDate(Date lastUpdateDate) {
         this.lastUpdateDate = lastUpdateDate;
     }

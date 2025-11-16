@@ -6,6 +6,7 @@ package service.entitiesServices;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.NoResultException;
+import java.util.List;
 import java.util.NoSuchElementException;
 import model.entities.customer.Customer;
 import model.entities.model.Model;
@@ -20,6 +21,14 @@ public class CustomerService {
     
     public CustomerService(EntityManager em){
         this.em = em;
+    }
+    
+    public Customer findById(int id){
+        return em.find(Customer.class, id);
+    }
+    
+    public List<Customer> findAll(){
+        return em.createNamedQuery("Customer.findAll", Customer.class).getResultList();
     }
     
     public Customer findByNameAndPsw(String name, String psw){

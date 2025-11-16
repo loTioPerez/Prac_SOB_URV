@@ -33,7 +33,7 @@ public class GenericBadRequestMapper implements ExceptionMapper<Exception> {
         }
         // Other exceptions
         return Response.status(Response.Status.INTERNAL_SERVER_ERROR)
-                       .entity("Internal server error: " + ex)
+                       .entity("Internal server error: " + ex.getMessage())
                        .build();
     }
 }

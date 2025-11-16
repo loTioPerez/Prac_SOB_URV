@@ -14,7 +14,6 @@ import java.io.Serializable;
  * @author guillermo
  */
 @Entity
-@XmlRootElement
 public class Provider implements Serializable {
     private static final long serialVersionUID = 1L;
     @Id
@@ -26,22 +25,26 @@ public class Provider implements Serializable {
     
     
     public Provider(){}
-    
-    //Setters and getters
-    
+
+    public static long getSerialVersionUID() {
+        return serialVersionUID;
+    }
+
     public int getId() {
         return id;
     }
-    
-    public String getName(){
-        return this.name;
+
+    public String getName() {
+        return name;
     }
 
     public void setId(int id) {
         this.id = id;
     }
-    
-    public void setName(String name){
+
+    public void setName(String name) {
         this.name = name;
     }
+    
+    
 }

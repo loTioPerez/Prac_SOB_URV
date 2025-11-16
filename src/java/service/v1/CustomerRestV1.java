@@ -17,6 +17,9 @@ import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import java.util.List;
 import model.entities.customer.Customer;
+import service.entitiesServices.CustomerService;
+import service.v1.dto.EntityDTOMapper;
+import service.v1.dto.customer.CustomerDTO;
 
 /**
  *
@@ -32,16 +35,22 @@ public class CustomerRestV1 {
     @GET
     @Produces({MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON})
     public Response find() {
-        List<Customer> cust = em.createNamedQuery("Customer.findAll", Customer.class).getResultList();
-        return Response.ok(cust).build();
+        EntityDTOMapper mapper = new EntityDTOMapper();    
+        CustomerService cs = new CustomerService(em);
+        
+        List<CustomerDTO> custs = cs.findAll().stream().map(c -> mapper.map(c)).toList();
+        return Response.ok().entity(custs).build();
     }
     
     @GET
     @Path("{id}")
     @Produces({MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON})
     public Response find(@PathParam("id") int id) {
-        Customer cust = em.find(Customer.class, id);
+        EntityDTOMapper mapper = new EntityDTOMapper();
+        
+        CustomerService cs = new CustomerService(em);
+        Customer cust = cs.findById(id);
         if(cust == null) return Response.status(Response.Status.NOT_FOUND).build();
-        return Response.ok().entity(cust).build();
+        return Response.ok().entity(mapper.map(cust)).build();
     }
 }

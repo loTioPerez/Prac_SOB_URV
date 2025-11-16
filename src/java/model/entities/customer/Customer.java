@@ -41,7 +41,6 @@ public class Customer implements Serializable{
     private String user;
     
     @Column(name="PSW")
-    @JsonbTransient
     private String psw;     //Not secure
     
     @Embedded  

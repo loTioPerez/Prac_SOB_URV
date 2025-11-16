@@ -18,7 +18,6 @@ import java.io.Serializable;
  * @author guillermo
  */
 @Entity
-@XmlRootElement
 public class License implements Serializable{
     private static final long serialVersionUID = 1L;
     @Id
